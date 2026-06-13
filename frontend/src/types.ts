@@ -8,6 +8,9 @@ export type Quote = {
   fifty_two_week_high?: number;
   fifty_two_week_low?: number;
   currency: string;
+  data_provider?: string;
+  is_live?: boolean;
+  as_of?: string;
 };
 
 export type NewsItem = {
@@ -41,3 +44,13 @@ export type Holding = {
   profit_loss_percent: string;
 };
 
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+};
+
+export type AuthResponse = {
+  user: User;
+  token: string;
+};

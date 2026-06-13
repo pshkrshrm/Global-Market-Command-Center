@@ -13,8 +13,8 @@ export function Markets() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-semibold text-ink">Markets</h1>
-        <p className="mt-1 text-sm text-slate-500">Indices, commodities, currencies, and personal watchlist.</p>
+        <h1 className="text-3xl font-semibold text-white">Markets</h1>
+        <p className="mt-1 text-sm text-slate-400">Indices, commodities, currencies, and personal watchlist.</p>
       </header>
 
       <section>
@@ -35,9 +35,9 @@ export function Markets() {
 
       <section>
         <SectionHeader title="Watchlist" subtitle="Add and remove symbols through the REST API or future UI controls." />
-        <div className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+        <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-900/80 shadow-xl shadow-black/10">
+          <table className="min-w-full divide-y divide-slate-800 text-sm">
+            <thead className="bg-slate-950/70 text-left text-xs uppercase text-slate-400">
               <tr>
                 <th className="px-4 py-3">Symbol</th>
                 <th className="px-4 py-3">Price</th>
@@ -47,10 +47,10 @@ export function Markets() {
                 <th className="px-4 py-3">52W Low</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800 text-slate-300">
               {watchlist.data.map((item) => (
                 <tr key={item.id}>
-                  <td className="px-4 py-3 font-medium text-ink">{item.symbol}</td>
+                  <td className="px-4 py-3 font-medium text-white">{item.symbol}</td>
                   <td className="px-4 py-3">{item.quote?.price.toFixed(2) ?? "-"}</td>
                   <td className="px-4 py-3">{item.quote?.change_percent.toFixed(2) ?? "-"}%</td>
                   <td className="px-4 py-3">{item.quote?.volume?.toLocaleString() ?? "-"}</td>
@@ -65,4 +65,3 @@ export function Markets() {
     </div>
   );
 }
-

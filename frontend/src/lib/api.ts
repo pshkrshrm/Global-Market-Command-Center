@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { Holding, NewsItem, Quote, WatchlistItem } from "../types";
+import type { AuthResponse, Holding, NewsItem, Quote, WatchlistItem } from "../types";
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api"
@@ -29,3 +29,10 @@ export async function getPortfolio() {
   return (await api.get<Holding[]>("/portfolio")).data;
 }
 
+export async function registerUser(payload: { name: string; email: string; password: string }) {
+  return (await api.post<AuthResponse>("/auth/register", payload)).data;
+}
+
+export async function loginUser(payload: { email: string; password: string }) {
+  return (await api.post<AuthResponse>("/auth/login", payload)).data;
+}

@@ -11,17 +11,17 @@ export function Portfolio() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-semibold text-ink">Portfolio</h1>
-        <p className="mt-1 text-sm text-slate-500">Manual holdings with current value and P/L calculations.</p>
+        <h1 className="text-3xl font-semibold text-white">Portfolio</h1>
+        <p className="mt-1 text-sm text-slate-400">Manual holdings with current value and P/L calculations.</p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-sm text-slate-500">Current Value</p>
-          <p className="mt-2 text-2xl font-semibold text-ink">{totalValue.toLocaleString()}</p>
+        <div className="rounded-lg border border-slate-800 bg-slate-900/80 p-4 shadow-xl shadow-black/10">
+          <p className="text-sm text-slate-400">Current Value</p>
+          <p className="mt-2 text-2xl font-semibold text-white">{totalValue.toLocaleString()}</p>
         </div>
-        <div className="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-sm text-slate-500">Profit / Loss</p>
+        <div className="rounded-lg border border-slate-800 bg-slate-900/80 p-4 shadow-xl shadow-black/10">
+          <p className="text-sm text-slate-400">Profit / Loss</p>
           <p className={`mt-2 text-2xl font-semibold ${totalPnL >= 0 ? "text-rise" : "text-fall"}`}>
             {totalPnL.toLocaleString()}
           </p>
@@ -30,9 +30,9 @@ export function Portfolio() {
 
       <section>
         <SectionHeader title="Holdings" />
-        <div className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+        <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-900/80 shadow-xl shadow-black/10">
+          <table className="min-w-full divide-y divide-slate-800 text-sm">
+            <thead className="bg-slate-950/70 text-left text-xs uppercase text-slate-400">
               <tr>
                 <th className="px-4 py-3">Symbol</th>
                 <th className="px-4 py-3">Qty</th>
@@ -42,10 +42,10 @@ export function Portfolio() {
                 <th className="px-4 py-3">P/L</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800 text-slate-300">
               {portfolio.data.map((item) => (
                 <tr key={item.id}>
-                  <td className="px-4 py-3 font-medium text-ink">{item.symbol}</td>
+                  <td className="px-4 py-3 font-medium text-white">{item.symbol}</td>
                   <td className="px-4 py-3">{item.quantity}</td>
                   <td className="px-4 py-3">{Number(item.average_price).toFixed(2)}</td>
                   <td className="px-4 py-3">{Number(item.current_price).toFixed(2)}</td>
@@ -62,4 +62,3 @@ export function Portfolio() {
     </div>
   );
 }
-

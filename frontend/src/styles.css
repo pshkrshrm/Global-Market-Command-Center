@@ -4,8 +4,8 @@
 
 body {
   margin: 0;
-  background: #f7f8fb;
-  color: #111827;
+  background: #020617;
+  color: #e2e8f0;
 }
 
 button,
@@ -13,4 +13,3 @@ input,
 select {
   font: inherit;
 }
-

@@ -11,6 +11,9 @@ class Quote(BaseModel):
     fifty_two_week_high: float | None = None
     fifty_two_week_low: float | None = None
     currency: str = "USD"
+    data_provider: str = "unknown"
+    is_live: bool = False
+    as_of: str | None = None
 
 
 class NewsItem(BaseModel):
@@ -20,4 +23,3 @@ class NewsItem(BaseModel):
     category: str
     url: str
     published_at: str
-

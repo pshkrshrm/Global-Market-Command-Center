@@ -16,6 +16,14 @@ CREATE TABLE IF NOT EXISTS portfolio_holdings (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(128) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 INSERT INTO watchlist_items (symbol, name, exchange) VALUES
 ('RELIANCE.NS', 'Reliance Industries', 'NSE'),
 ('TCS.NS', 'Tata Consultancy Services', 'NSE'),
@@ -27,4 +35,3 @@ INSERT INTO portfolio_holdings (symbol, name, quantity, average_price, exchange)
 ('RELIANCE.NS', 'Reliance Industries', 10, 2850.00, 'NSE'),
 ('INFY.NS', 'Infosys', 15, 1420.00, 'NSE'),
 ('MSFT', 'Microsoft Corporation', 3, 410.00, 'NASDAQ');
-
